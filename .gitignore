@@ -1,0 +1,57 @@
+HELP.md
+
+# Build
+target/
+build/
+*.jar
+*.war
+*.class
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
+logs/
+
+# Configuración sensible
+# (El application.properties principal SÍ se sube, pero con placeholders de variables de entorno)
+.env
+.env.*
+application-secret.properties
+application-secret.yml
+
+# Firebase / keys / JWT
+google-services.json
+*.pem
+*.key
+
+# IDEs
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
