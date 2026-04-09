@@ -9,4 +9,5 @@ import java.util.UUID;
 
 public interface OrderRepository extends JpaRepository<Order, UUID> {
     List<Order> findByCustomerId(UUID customerId);
+    Optional<Order> findByIdempotencyKey(String idempotencyKey);
 }

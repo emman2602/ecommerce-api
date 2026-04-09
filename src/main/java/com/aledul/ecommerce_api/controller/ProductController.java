@@ -7,10 +7,13 @@ import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 import java.util.UUID;
@@ -41,6 +44,15 @@ public class ProductController {
     public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable UUID id){
         ProductResponseDTO product = productService.findProductById(id);
         return ResponseEntity.ok(product);
+    }
+
+    @PatchMapping(value = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ProductResponseDTO> uploadImage(
+            @PathVariable UUID id,
+            @RequestPart("file")MultipartFile file
+            )throws IOException
+    {
+        return ResponseEntity.ok(productService.uploadImage(id, file));
     }
 
 

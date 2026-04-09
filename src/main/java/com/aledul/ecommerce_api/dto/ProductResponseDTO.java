@@ -10,6 +10,7 @@ public record ProductResponseDTO(
         String description,
         BigDecimal price,
         Integer stock,
+        String imageUrl,
         String brand,
         String category,
         Boolean isActive

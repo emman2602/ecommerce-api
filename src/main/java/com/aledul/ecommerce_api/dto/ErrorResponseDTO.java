@@ -5,7 +5,7 @@ import java.util.List;
 
 public record ErrorResponseDTO(
         String message,
-        List<String> details,
+        String error,
+        int status,
         LocalDateTime timestamp
-) {
-}
+) {}

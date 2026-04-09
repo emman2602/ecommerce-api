@@ -5,6 +5,6 @@ import java.util.UUID;
 public record BrandResponseDTO(
         UUID id,
         String name,
-        Boolean is_active
+        Boolean isActive
 ) {
 }

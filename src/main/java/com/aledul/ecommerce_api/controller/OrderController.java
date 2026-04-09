@@ -1,5 +1,6 @@
 package com.aledul.ecommerce_api.controller;
 
+import com.aledul.ecommerce_api.dto.CheckoutRequestDTO;
 import com.aledul.ecommerce_api.dto.order.CreateOrderRequestDTO;
 import com.aledul.ecommerce_api.dto.order.OrderResponseDTO;
 import com.aledul.ecommerce_api.entity.OrderStatus;
@@ -40,11 +41,26 @@ public class OrderController {
 
 
     @PostMapping
-    public ResponseEntity<OrderResponseDTO> createOrder(@Valid @RequestBody CreateOrderRequestDTO order){
-        OrderResponseDTO response = orderSevice.createOrder(order);
+    public ResponseEntity<OrderResponseDTO> buyToNow(
+            @Valid @RequestBody CreateOrderRequestDTO order,
+            @RequestHeader(value = "Idempotency-key", required = true) String idempotencyKey){
+        OrderResponseDTO response = orderSevice.buyToNow(order, idempotencyKey);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
+                .buildAndExpand(response.id())
+                .toUri();
+        return ResponseEntity.created(location).body(response);
+    }
+
+    @PostMapping("/checkout")
+    public ResponseEntity<OrderResponseDTO> checkout(
+            @Valid @RequestBody CheckoutRequestDTO order,
+            @RequestHeader(value = "Idempotency-key", required = true) String idempotencyKey){
+        OrderResponseDTO response = orderSevice.checkout(order, idempotencyKey);
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/orders/{id}")
                 .buildAndExpand(response.id())
                 .toUri();
         return ResponseEntity.created(location).body(response);

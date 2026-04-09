@@ -17,7 +17,7 @@ import java.util.function.Function;
 public class JwtService {
 
 
-    @Value("${JWT_SECRET}")
+    @Value("${api.security.jwt.secret}")
     private String secretKey;
 
 

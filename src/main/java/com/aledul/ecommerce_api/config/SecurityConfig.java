@@ -40,7 +40,13 @@ public class SecurityConfig {
                 .sessionManagement((session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/products/**").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/products","/products/**").permitAll()
+                        .requestMatchers(
+                                "/v3/api-docs",        // Permite el diccionario base
+                                "/v3/api-docs/**",     // Permite las sub-rutas del diccionario
+                                "/swagger-ui/**",      // Permite los archivos estáticos (CSS, JS)
+                                "/swagger-ui.html"     // Permite la página principal
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider)
